@@ -1,0 +1,6 @@
+{
+  "name": "HER CIRCLE",
+  "description": "HER CIRCLE – One Platform. Every Phase of Her Wellness.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

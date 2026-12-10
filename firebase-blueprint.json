@@ -1,0 +1,522 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal health profile, consent controls, subscription status, and delivery preferences for a HER CIRCLE member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "ageAtFirstMenstruation": {
+          "type": "number"
+        },
+        "isMinor": {
+          "type": "boolean"
+        },
+        "guardianConsentVerified": {
+          "type": "boolean"
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "guardianEmail": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "periodRegularity": {
+          "type": "string",
+          "enum": ["Regular", "Somewhat Irregular", "Irregular", "Not Sure"]
+        },
+        "averageCycleLength": {
+          "type": "number"
+        },
+        "periodDuration": {
+          "type": "number"
+        },
+        "typicalPeriodDays": {
+          "type": "number"
+        },
+        "hasPCOS": {
+          "type": "boolean"
+        },
+        "hasThyroid": {
+          "type": "boolean"
+        },
+        "otherConditions": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "healthHistory": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "privacyAccepted": {
+          "type": "boolean"
+        },
+        "termsAccepted": {
+          "type": "boolean"
+        },
+        "aiPersonalizationConsent": {
+          "type": "boolean"
+        },
+        "doctorSummaryConsent": {
+          "type": "boolean"
+        },
+        "subscriptionPlan": {
+          "type": "string",
+          "enum": ["basic", "premium"]
+        },
+        "subscriptionStatus": {
+          "type": "string",
+          "enum": ["active", "trial", "cancelled"]
+        },
+        "subscriptionRenewalDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "te"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "dateOfBirth",
+        "isMinor",
+        "guardianConsentVerified",
+        "privacyAccepted",
+        "termsAccepted",
+        "aiPersonalizationConsent",
+        "doctorSummaryConsent",
+        "subscriptionPlan",
+        "subscriptionStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CycleEntry": {
+      "title": "CycleEntry",
+      "description": "Menstrual cycle period start/end log for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "flowIntensity": {
+          "type": "string",
+          "enum": ["Light", "Moderate", "Heavy", "Spotting"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "startDate", "endDate", "flowIntensity", "createdAt", "updatedAt"]
+    },
+    "SymptomLog": {
+      "title": "SymptomLog",
+      "description": "Multi-symptom diary log with severity, optional tags, and notes.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "symptoms": {
+          "type": "array",
+          "description": "Selected symptoms list (max 20 items)"
+        },
+        "customSymptom": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "severity": {
+          "type": "number"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Optional context tags (max 10 items)"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "date", "symptoms", "severity", "createdAt", "updatedAt"]
+    },
+    "DailyWellnessLog": {
+      "title": "DailyWellnessLog",
+      "description": "Daily wellness checklist and hydration/exercise/sleep tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completedTasks": {
+          "type": "array",
+          "description": "Completed daily checklist task IDs (max 15 items)"
+        },
+        "waterGlasses": {
+          "type": "number"
+        },
+        "exerciseMinutes": {
+          "type": "number"
+        },
+        "sleepHours": {
+          "type": "number"
+        },
+        "medicationTaken": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "date",
+        "completedTasks",
+        "waterGlasses",
+        "exerciseMinutes",
+        "sleepHours",
+        "medicationTaken",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeraChatMessage": {
+      "title": "HeraChatMessage",
+      "description": "Saved HERA AI conversation entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["general", "personalized"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "te"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "suggestedDoctorCategory": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "mode", "language", "content", "createdAt"]
+    },
+    "ShopOrder": {
+      "title": "ShopOrder",
+      "description": "Wellness shop order with discreet packaging and delivery tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "discreetPackaging": {
+          "type": "boolean"
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["demo_card", "demo_upi", "cod"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["Confirmed", "Packed Discreetly", "Out for Delivery", "Delivered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "orderNumber",
+        "itemCount",
+        "itemsSummary",
+        "totalAmount",
+        "discreetPackaging",
+        "deliveryAddress",
+        "paymentMode",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoctorAppointment": {
+      "title": "DoctorAppointment",
+      "description": "Booked consultation appointment with a specialist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "specialization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "consultationType": {
+          "type": "string",
+          "enum": ["Video Consultation (Demo)", "In-Clinic Visit (Demo)"]
+        },
+        "appointmentDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "fee": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "completed", "cancelled"]
+        },
+        "sharedSummaryConsent": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "doctorId",
+        "doctorName",
+        "specialization",
+        "consultationType",
+        "appointmentDate",
+        "timeSlot",
+        "fee",
+        "status",
+        "sharedSummaryConsent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product in the user's shopping wishlist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "productId", "productName", "category", "price", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user health profile, consent settings, and subscription state."
+    },
+    "/users/{userId}/cycles/{cycleId}": {
+      "schema": { "$ref": "#/entities/CycleEntry" },
+      "description": "User menstrual cycle start and end logs."
+    },
+    "/users/{userId}/symptoms/{symptomId}": {
+      "schema": { "$ref": "#/entities/SymptomLog" },
+      "description": "User symptom diary logs."
+    },
+    "/users/{userId}/wellness/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyWellnessLog" },
+      "description": "Daily wellness checklist and habit logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/heraChats/{messageId}": {
+      "schema": { "$ref": "#/entities/HeraChatMessage" },
+      "description": "HERA AI conversation history per user."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ShopOrder" },
+      "description": "User shopping orders with discreet packaging options."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/DoctorAppointment" },
+      "description": "User doctor consultation bookings."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User saved wishlist items."
+    }
+  }
+}
